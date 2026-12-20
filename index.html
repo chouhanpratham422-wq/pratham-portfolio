@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Pratham Chouhan — B.Tech CSE Student at SKITM, Indore. Portfolio featuring Python, Web Development, and database projects." />
+  <title>Pratham Chouhan — Portfolio</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2304060d'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='16' fill='%2338bdf8'>P</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Custom desktop cursor (automatically hidden on touch devices) -->
+  <div class="custom-cursor custom-cursor--dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="custom-cursor custom-cursor--ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Fixed Responsive Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#home" class="navbar__brand" aria-label="Pratham Chouhan Home">
+        <span class="navbar__brand-mark">&lt;</span>PC<span class="navbar__brand-mark">/&gt;</span>
+      </a>
+
+      <nav class="navbar__nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="navbar__list" id="nav-list">
+          <li><a href="#home" class="navbar__link is-active" data-section="home">Home</a></li>
+          <li><a href="#about" class="navbar__link" data-section="about">About</a></li>
+          <li><a href="#skills" class="navbar__link" data-section="skills">Skills</a></li>
+          <li><a href="#projects" class="navbar__link" data-section="projects">Projects</a></li>
+          <li><a href="#contact" class="navbar__link" data-section="contact">Contact</a></li>
+        </ul>
+        <span class="navbar__indicator" id="nav-indicator" aria-hidden="true"></span>
+      </nav>
+
+      <button type="button" class="navbar__toggle" id="nav-toggle" aria-label="Toggle navigation menu"
+        aria-expanded="false" aria-controls="mobile-menu">
+        <span class="navbar__toggle-line"></span>
+        <span class="navbar__toggle-line"></span>
+        <span class="navbar__toggle-line"></span>
+      </button>
+    </div>
+
+    <!-- Mobile slide-down menu -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <ul class="mobile-menu__list">
+        <li><a href="#home" class="mobile-menu__link is-active" data-section="home">Home</a></li>
+        <li><a href="#about" class="mobile-menu__link" data-section="about">About</a></li>
+        <li><a href="#skills" class="mobile-menu__link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="mobile-menu__link" data-section="projects">Projects</a></li>
+        <li><a href="#contact" class="mobile-menu__link" data-section="contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Subtle fixed ambient background layers -->
+  <div class="ambient-glow ambient-glow--blue" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--purple" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- Interactive 3D canvas behind the entire site -->
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
+
+  <!-- Soft vignette to keep center content crisp -->
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Home / Hero Section -->
+  <main class="hero" id="home">
+    <section class="hero-content" aria-label="Introduction">
+      <h1 class="hero-title" aria-label="Pratham Chouhan">
+        <span class="name-text" id="typed-name"></span><span class="cursor cursor--name" id="name-cursor"
+          aria-hidden="true"></span>
+      </h1>
+
+      <div class="subtitle-wrapper" id="subtitle-wrapper" aria-live="polite">
+        <span class="subtitle-prompt" aria-hidden="true">&gt;</span>
+        <span class="subtitle-text" id="typed-subtitle"></span><span class="cursor cursor--subtitle"
+          id="subtitle-cursor" aria-hidden="true"></span>
+      </div>
+
+      <div class="hero-actions" id="hero-actions">
+        <a href="#projects" class="btn btn--primary magnetic" id="btn-work">
+          <span class="btn-glow" aria-hidden="true"></span>
+          <span class="btn-content">
+            <span>Explore My Work</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </span>
+        </a>
+
+        <a href="#contact" class="btn btn--secondary magnetic" id="btn-contact">
+          <span class="btn-glow" aria-hidden="true"></span>
+          <span class="btn-content">
+            <span>Contact Me</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Subtle scroll cue -->
+    <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+      <span class="scroll-indicator__line"></span>
+    </a>
+  </main>
+
+  <!-- About Me Section -->
+  <section class="section about-section" id="about" aria-labelledby="about-heading">
+    <div class="section-inner">
+      <header class="section-header reveal">
+        <p class="section-eyebrow">&gt; ABOUT ME</p>
+        <h2 class="section-title" id="about-heading">Who I Am</h2>
+      </header>
+
+      <div class="about-layout">
+        <div class="about-card reveal">
+          <p class="about-text">
+            Hello! I'm Pratham Chouhan, a Computer Science and Engineering student pursuing B.Tech at SKITM, Indore. I
+            am passionate about Python programming, web development, and database management. I enjoy learning new
+            technologies and building practical projects to improve my development skills. I am looking for
+            opportunities to learn, collaborate, and grow as a software developer.
+          </p>
+        </div>
+
+        <div class="about-highlights reveal">
+          <div class="highlight-card">
+            <span class="highlight-card__label">Education</span>
+            <span class="highlight-card__value">B.Tech CSE</span>
+            <span class="highlight-card__sub">SKITM, Indore</span>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-card__label">Focus Areas</span>
+            <span class="highlight-card__value">Python &amp; Web Dev</span>
+            <span class="highlight-card__sub">Database Management</span>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-card__label">Status</span>
+            <span class="highlight-card__value">Currently Intern InAmigos FOUNDATION</span>
+            <!-- <span class="highlight-card__sub">Learn &amp; Collaborate</span> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="section skills-section" id="skills" aria-labelledby="skills-heading">
+    <div class="section-inner">
+      <header class="section-header reveal">
+        <p class="section-eyebrow">&gt; CAPABILITIES</p>
+        <h2 class="section-title" id="skills-heading">Skills</h2>
+        <p class="section-subtitle">
+          Core languages, tools, and fundamentals I work with while building projects.
+        </p>
+      </header>
+
+      <div class="skills-grid">
+        <article class="skill-card reveal">
+          <div class="skill-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="M12 3c-2.5 0-4 1-4 3v2h4v1H6.5C4.5 9 3 10.6 3 13s1.5 4 3.5 4H8v-2.2C8 12.8 9.6 11 11.8 11h4.4c1.5 0 2.8-1.2 2.8-2.8V6c0-2-1.5-3-4-3h-3Z">
+              </path>
+              <circle cx="10.2" cy="5.8" r="0.7" fill="currentColor"></circle>
+              <path
+                d="M12 21c2.5 0 4-1 4-3v-2h-4v-1h5.5c2 0 3.5-1.6 3.5-4s-1.5-4-3.5-4H16v2.2c0 2-1.6 3.8-3.8 3.8H7.8C6.3 13 5 14.2 5 15.8V18c0 2 1.5 3 4 3h3Z">
+              </path>
+              <circle cx="13.8" cy="18.2" r="0.7" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <h3 class="skill-card__title">Python</h3>
+          <p class="skill-card__desc">Scripting, problem-solving, and practical backend logic.</p>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="m4 3 1.6 16.2L12 21l6.4-1.8L20 3H4Z"></path>
+              <path d="M8.5 8h7l-.3 3.5H9.2l.2 2.5L12 15l2.6-1 .2-1.6"></path>
+            </svg>
+          </div>
+          <h3 class="skill-card__title">HTML</h3>
+          <p class="skill-card__desc">Semantic structure and accessible page markup.</p>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="m4 3 1.6 16.2L12 21l6.4-1.8L20 3H4Z"></path>
+              <path d="M8 8h8l-.5 4H9.5l.2 2.5 2.3.8 2.3-.8"></path>
+            </svg>
+          </div>
+          <h3 class="skill-card__title">CSS</h3>
+          <p class="skill-card__desc">Responsive layouts, modern styling, and smooth animations.</p>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+              stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+              <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
+              <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path>
+            </svg>
+          </div>
+          <h3 class="skill-card__title">MySQL</h3>
+          <p class="skill-card__desc">Relational database design, queries, and data management.</p>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="6" cy="6" r="2.5"></circle>
+              <circle cx="18" cy="6" r="2.5"></circle>
+              <circle cx="12" cy="18" r="2.5"></circle>
+              <path d="M6 8.5v2c0 2 1.5 3.5 3.5 3.5H12"></path>
+              <path d="M18 8.5v2c0 2-1.5 3.5-3.5 3.5H12"></path>
+              <path d="M12 14v1.5"></path>
+            </svg>
+          </div>
+          <h3 class="skill-card__title">Git and GitHub</h3>
+          <p class="skill-card__desc">Version control, collaboration, and repository management.</p>
+        </article>
+
+        <article class="skill-card reveal">
+          <div class="skill-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18"></path>
+              <path d="M12 3a14.5 14.5 0 0 0 0 18 14.5 14.5 0 0 0 0-18Z"></path>
+            </svg>
+          </div>
+          <h3 class="skill-card__title">Web Development</h3>
+          <p class="skill-card__desc">Building responsive, interactive websites and web apps.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="section projects-section" id="projects" aria-labelledby="projects-heading">
+    <div class="section-inner">
+      <header class="section-header reveal">
+        <p class="section-eyebrow">&gt; SELECTED WORK</p>
+        <h2 class="section-title" id="projects-heading">Projects</h2>
+        <p class="section-subtitle">
+          Real repositories showcasing practical web applications and software development.
+        </p>
+      </header>
+
+      <div class="projects-grid">
+        <!-- Project 1: NoteHub -->
+        <article class="project-card tilt-card reveal">
+          <div class="project-card__glow" aria-hidden="true"></div>
+          <div class="project-card__top">
+            <span class="project-tag">React</span>
+            <span class="project-tag">Vite</span>
+            <span class="project-tag">Tailwind CSS</span>
+            <span class="project-tag">Node.js</span>
+            <span class="project-tag">Express</span>
+            <span class="project-tag">MongoDB</span>
+          </div>
+          <h3 class="project-card__title">NoteHub</h3>
+          <p class="project-card__desc">
+            A full-stack college notes sharing and management portal designed to help students organize, upload, and
+            manage their notes.
+          </p>
+          <div class="project-card__links">
+            <a href="https://github.com/chouhanpratham422-wq/NoteHub" target="_blank" rel="noopener noreferrer"
+              class="btn btn--secondary btn--sm">
+              <span class="btn-content">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z">
+                  </path>
+                </svg>
+                <span>GitHub Repository</span>
+              </span>
+            </a>
+
+            <a href="https://note-hub-pi-one.vercel.app" target="_blank" rel="noopener noreferrer"
+              class="btn btn--primary btn--sm">
+              <span class="btn-content">
+                <span>Live Demo</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2: CHC Pediatric Reference -->
+        <article class="project-card tilt-card reveal">
+          <div class="project-card__glow" aria-hidden="true"></div>
+          <div class="project-card__top">
+            <span class="project-tag">Next.js</span>
+            <span class="project-tag">TypeScript</span>
+            <span class="project-tag">React</span>
+            <span class="project-tag">Tailwind CSS</span>
+            <span class="project-tag">PWA</span>
+          </div>
+          <h3 class="project-card__title">CHC Pediatric Reference</h3>
+          <p class="project-card__desc">
+            A bilingual (English/Hindi) PWA pediatric drug quick-reference web app for CHC Jhaknawda featuring medicine
+            search, a dose calculator, emergency guidelines, risk categories, favorites, and comparison tools.
+          </p>
+          <div class="project-card__links">
+            <a href="https://github.com/chouhanpratham422-wq/chc-pediatric-ref" target="_blank"
+              rel="noopener noreferrer" class="btn btn--secondary btn--sm">
+              <span class="btn-content">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z">
+                  </path>
+                </svg>
+                <span>GitHub Repository</span>
+              </span>
+            </a>
+            <a href="https://chc-pediatric-ref.vercel.app/" target="_blank" rel="noopener noreferrer"
+              class="btn btn--primary btn--sm">
+              <span class="btn-content">
+                <span>Live Demo</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+    <div class="section-inner">
+      <header class="section-header reveal">
+        <p class="section-eyebrow">&gt; GET IN TOUCH</p>
+        <h2 class="section-title" id="contact-heading">Contact Me</h2>
+        <p class="section-subtitle">
+          Open to internship opportunities, collaborations, and conversations about software development.
+        </p>
+      </header>
+
+      <div class="contact-layout">
+        <form class="contact-form reveal" id="contact-form" action="https://formsubmit.co/prathamchouhan1978@gmail.com"
+          method="POST">
+
+          <input type="hidden" name="_subject" value="New Portfolio Message">
+          <input type="hidden" name="_template" value="table">
+          <div class="form-group">
+            <label for="contact-name" class="form-label">Full Name</label>
+            <input type="text" id="contact-name" name="name" class="form-input" placeholder="Your full name" required
+              autocomplete="name" />
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email" class="form-label">Email Address</label>
+            <input type="email" id="contact-email" name="email" class="form-input" placeholder="you@example.com"
+              required autocomplete="email" />
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message" class="form-label">Message</label>
+            <textarea id="contact-message" name="message" class="form-input form-textarea"
+              placeholder="Write your message here..." rows="5" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary magnetic btn--submit" id="btn-submit">
+            <span class="btn-glow" aria-hidden="true"></span>
+            <span class="btn-content">
+              <span>Send Message</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z"></path>
+                <path d="M22 2 11 13"></path>
+              </svg>
+            </span>
+          </button>
+
+          <p class="form-note">
+            No backend server is attached — submitting opens your default email app with a pre-filled draft to Pratham.
+          </p>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="contact-info reveal" aria-label="Direct contact details">
+          <div class="contact-info__card">
+            <div>
+              <h3 class="contact-info__title">Connect Directly</h3>
+              <p class="contact-info__desc">
+                Reach out anytime via email, or explore my code and connect on GitHub and LinkedIn.
+              </p>
+            </div>
+
+            <div class="social-links">
+              <a href="mailto:prathamchouhan1978@gmail.com" class="social-link" aria-label="Email Pratham Chouhan">
+                <span class="social-link__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </span>
+                <span class="social-link__meta">
+                  <span class="social-link__label">Email</span>
+                  <span class="social-link__value">prathamchouhan1978@gmail.com</span>
+                </span>
+                <svg class="social-link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+
+              <a href="https://github.com/chouhanpratham422-wq" target="_blank" rel="noopener noreferrer"
+                class="social-link" aria-label="GitHub profile">
+                <span class="social-link__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z">
+                    </path>
+                  </svg>
+                </span>
+                <span class="social-link__meta">
+                  <span class="social-link__label">GitHub</span>
+                  <span class="social-link__value">github.com/chouhanpratham422-wq</span>
+                </span>
+                <svg class="social-link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+
+              <a href="https://www.linkedin.com/in/pratham-chouhan-451207365/" target="_blank" rel="noopener noreferrer"
+                class="social-link" aria-label="LinkedIn profile">
+                <span class="social-link__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z">
+                    </path>
+                  </svg>
+                </span>
+                <span class="social-link__meta">
+                  <span class="social-link__label">LinkedIn</span>
+                  <span class="social-link__value">linkedin.com/in/pratham-chouhan-451207365</span>
+                </span>
+                <svg class="social-link__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal footer -->
+  <footer class="footer">
+    <p>&copy; <span id="current-year"></span> Pratham Chouhan. B.Tech CSE, SKITM Indore.</p>
+    <a href="#home" class="footer-top-link">Back to top &uarr;</a>
+  </footer>
+
+  <!-- Subtle feedback toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
